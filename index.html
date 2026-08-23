@@ -1,0 +1,3429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy Birthday, Shifuu 🎀</title>
+  <meta name="description" content="A special, elegant, and heartfelt birthday surprise experience made for Shifuu." />
+
+  <!-- Google Fonts: Cormorant Garamond, Italianno, Alex Brush, Plus Jakarta Sans, Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Italianno&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- External CDNs: Three.js for 3D hero centerpiece and Canvas Confetti for celebratory moments -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS (SLEEK INTERFACE THEME)
+       ========================================================================== */
+    :root {
+      --cream: #FFF8F0;
+      --soft-rose: #E8B4B8;
+      --dusty-pink: #D8A7B1;
+      --deep-brown: #4A3436;
+      --champagne-gold: #D6B77C;
+      --champagne-light: #F4E8D1;
+      --dark-night: #281E21;
+      --night-card: rgba(45, 34, 37, 0.75);
+      
+      --glass-bg: rgba(255, 255, 255, 0.52);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-shadow: 0 16px 40px rgba(74, 52, 54, 0.06);
+      --glass-glow: 0 0 35px rgba(232, 180, 184, 0.25);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Italianno', 'Alex Brush', cursive;
+      --font-body: 'Plus Jakarta Sans', 'Outfit', -apple-system, sans-serif;
+      --font-sans: 'Outfit', sans-serif;
+
+      --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--cream);
+      color: var(--deep-brown);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.65;
+      background-color: var(--cream);
+      color: var(--deep-brown);
+      overflow-x: hidden;
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ambient Sleek Background Glow Orbs */
+    .ambient-glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-glow-orb-1 {
+      top: -120px;
+      left: -120px;
+      width: 480px;
+      height: 480px;
+      background: #E8B4B8;
+      filter: blur(120px);
+      opacity: 0.5;
+    }
+
+    .ambient-glow-orb-2 {
+      bottom: -150px;
+      right: -150px;
+      width: 550px;
+      height: 550px;
+      background: #D6B77C;
+      filter: blur(140px);
+      opacity: 0.3;
+    }
+
+    .ambient-glow-orb-3 {
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 750px;
+      height: 600px;
+      background: #FFFFFF;
+      filter: blur(160px);
+      opacity: 0.25;
+    }
+
+    ::selection {
+      background: var(--soft-rose);
+      color: var(--deep-brown);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      outline: none;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--champagne-gold);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       CUSTOM CURSOR (DESKTOP ONLY)
+       ========================================================================== */
+    .custom-cursor-dot,
+    .custom-cursor-outline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease, transform 0.15s ease-out;
+      opacity: 0;
+    }
+
+    .custom-cursor-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--champagne-gold);
+      box-shadow: 0 0 10px var(--champagne-gold);
+    }
+
+    .custom-cursor-outline {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(214, 183, 124, 0.6);
+      transition: width 0.25s var(--transition-smooth), height 0.25s var(--transition-smooth), border-color 0.25s ease, transform 0.08s ease-out;
+    }
+
+    .cursor-hover .custom-cursor-outline {
+      width: 54px;
+      height: 54px;
+      background: rgba(232, 180, 184, 0.15);
+      border-color: var(--soft-rose);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .custom-cursor-dot, .custom-cursor-outline {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       TOP SLEEK NAVIGATION / BRAND BAR
+       ========================================================================== */
+    .sleek-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      pointer-events: none;
+    }
+
+    .sleek-topbar-left {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .sleek-topbar-tag {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--deep-brown);
+      opacity: 0.65;
+    }
+
+    .sleek-topbar-right {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .sleek-est-badge {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne-gold);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      border: 1px solid rgba(214, 183, 124, 0.3);
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .sleek-est-badge {
+        display: inline-block;
+      }
+    }
+
+    /* Music & Audio Toggle Button */
+    .audio-control-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(214, 183, 124, 0.5);
+      box-shadow: 0 6px 20px rgba(74, 52, 54, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-brown);
+      font-size: 1.15rem;
+      position: relative;
+      transition: all 0.3s var(--transition-smooth);
+    }
+
+    .audio-control-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--champagne-gold);
+      box-shadow: 0 8px 24px rgba(214, 183, 124, 0.3);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .audio-waves {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 15px;
+    }
+
+    .audio-wave-bar {
+      width: 2.5px;
+      background: var(--champagne-gold);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .audio-playing .audio-wave-bar:nth-child(1) { animation: wavePulse 1.2s ease-in-out infinite 0.1s; }
+    .audio-playing .audio-wave-bar:nth-child(2) { animation: wavePulse 1.2s ease-in-out infinite 0.3s; }
+    .audio-playing .audio-wave-bar:nth-child(3) { animation: wavePulse 1.2s ease-in-out infinite 0.5s; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    .audio-tooltip {
+      position: absolute;
+      right: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(74, 52, 54, 0.9);
+      color: var(--cream);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 20px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-family: var(--font-sans);
+    }
+
+    .audio-control-btn:hover .audio-tooltip {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       CINEMATIC LOADING SCREEN
+       ========================================================================== */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #FFF8F0 0%, #F6E6E8 100%);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s var(--transition-smooth), visibility 0.8s var(--transition-smooth);
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-orb-wrapper {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .loader-orb {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(232, 180, 184, 0.75));
+      box-shadow: 0 0 35px rgba(232, 180, 184, 0.8), inset 0 0 15px rgba(255,255,255,0.9);
+      animation: pulseOrb 2.2s infinite ease-in-out;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+    }
+
+    .loader-orb::after {
+      content: '✨';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      animation: spinSlow 8s linear infinite;
+    }
+
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(214, 183, 124, 0.6);
+      animation: spinSlow 6s linear infinite reverse;
+    }
+
+    .loader-text {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--deep-brown);
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+      animation: pulseText 2s ease-in-out infinite;
+    }
+
+    .loader-bar-bg {
+      width: 140px;
+      height: 2px;
+      background: rgba(74, 52, 54, 0.1);
+      border-radius: 4px;
+      margin-top: 1.25rem;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--soft-rose), var(--champagne-gold));
+      animation: fillBar 1.8s ease-in-out forwards;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(0.92); box-shadow: 0 0 25px rgba(232, 180, 184, 0.6); }
+      50% { transform: scale(1.08); box-shadow: 0 0 45px rgba(214, 183, 124, 0.85); }
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fillBar {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+
+    /* ==========================================================================
+       ATMOSPHERIC CANVASES
+       ========================================================================== */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==========================================================================
+       SECTION CONTAINER & GENERAL LAYOUT
+       ========================================================================== */
+    .section-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    @media (min-width: 768px) {
+      .section-container {
+        padding: 7.5rem 2rem;
+      }
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dusty-pink);
+      margin-bottom: 1.25rem;
+      padding: 0.4rem 1.2rem;
+      background: rgba(232, 180, 184, 0.14);
+      border-radius: 50px;
+      border: 1px solid rgba(216, 167, 177, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--deep-brown);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 300;
+      max-width: 580px;
+      color: rgba(74, 52, 54, 0.78);
+      line-height: 1.7;
+    }
+
+    /* Script Accents */
+    .script-accent {
+      font-family: var(--font-script);
+      font-size: 1.38em;
+      font-weight: normal;
+      color: var(--dusty-pink);
+      line-height: 0.8;
+      display: inline-block;
+      vertical-align: middle;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       HERO SECTION (SLEEK INTERFACE STYLING)
+       ========================================================================== */
+    #hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6rem 1.5rem 6rem;
+      overflow: hidden;
+    }
+
+    #threejs-hero-container {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 1s ease;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(214, 183, 124, 0.45);
+      padding: 0.45rem 1.4rem;
+      border-radius: 50px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne-gold);
+      box-shadow: 0 6px 24px rgba(214, 183, 124, 0.12);
+      margin-bottom: 1.75rem;
+      animation: fadeInDown 1.2s var(--transition-smooth) both;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 10vw, 6.8rem);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--deep-brown);
+      margin-bottom: 1.75rem;
+      letter-spacing: -0.01em;
+      animation: fadeInUp 1.2s var(--transition-smooth) 0.2s both;
+    }
+
+    .hero-title span.birthday-word {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--deep-brown);
+      display: block;
+      line-height: 0.95;
+      margin-top: 0.25rem;
+      text-shadow: 0 4px 30px rgba(232, 180, 184, 0.35);
+    }
+
+    /* Elegant personalized typography for Shifuu */
+    .shifuu-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--dusty-pink);
+      display: inline-block;
+      letter-spacing: 0.02em;
+      position: relative;
+      text-shadow: 0 4px 25px rgba(232, 180, 184, 0.45);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .shifuu-name:hover {
+      color: #B87D89;
+      transform: scale(1.03);
+    }
+
+    .shifuu-name-final {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--soft-rose);
+      display: inline-block;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 25px rgba(232, 180, 184, 0.5);
+    }
+
+    .hero-bow {
+      display: inline-block;
+      font-style: normal;
+      font-size: 0.75em;
+      vertical-align: 0.1em;
+      animation: gentlePulse 3s infinite ease-in-out;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(74, 52, 54, 0.8);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+      animation: fadeInUp 1.2s var(--transition-smooth) 0.4s both;
+    }
+
+    /* Sleek CTA Button */
+    .btn-surprise {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.15rem 2.8rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: var(--font-sans);
+      color: var(--cream);
+      background: #4A3436;
+      border-radius: 50px;
+      box-shadow: 0 16px 36px rgba(74, 52, 54, 0.28), 0 0 0 1px rgba(214, 183, 124, 0.35);
+      overflow: hidden;
+      transition: all 0.4s var(--transition-smooth);
+      animation: fadeInUp 1.2s var(--transition-smooth) 0.6s both;
+    }
+
+    .btn-surprise::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 52px;
+      background: linear-gradient(90deg, var(--champagne-gold), var(--soft-rose), var(--champagne-gold));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .btn-surprise:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 45px rgba(74, 52, 54, 0.38), 0 0 25px rgba(214, 183, 124, 0.4);
+    }
+
+    .btn-surprise:hover::before {
+      opacity: 1;
+    }
+
+    .btn-surprise:active {
+      transform: translateY(0);
+    }
+
+    /* Ripple Effect */
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: ripple 0.7s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Floating indicator arrow */
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--dusty-pink);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-family: var(--font-sans);
+      opacity: 0.75;
+      transition: opacity 0.3s ease;
+      animation: bounceSlow 2.5s infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+      40% { transform: translateY(-7px) translateX(-50%); }
+      60% { transform: translateY(-3px) translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       BIRTHDAY MESSAGE SECTION (SLEEK GLASS CARD + HIGHLIGHT GRADIENT)
+       ========================================================================== */
+    #birthday-message {
+      position: relative;
+    }
+
+    .message-glass-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 36px;
+      padding: 3.5rem 2rem;
+      box-shadow: 0 20px 50px rgba(74, 52, 54, 0.05), 0 0 30px rgba(232, 180, 184, 0.15);
+      position: relative;
+      overflow: hidden;
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .message-glass-card {
+        padding: 4.5rem 4rem;
+      }
+    }
+
+    .card-corner-accent {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-color: rgba(214, 183, 124, 0.4);
+      pointer-events: none;
+    }
+
+    .card-corner-accent.top-left {
+      top: 1.5rem;
+      left: 1.5rem;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .card-corner-accent.bottom-right {
+      bottom: 1.5rem;
+      right: 1.5rem;
+      border-bottom: 1px solid;
+      border-right: 1px solid;
+    }
+
+    .message-greeting {
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      color: var(--dusty-pink);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .message-paragraphs {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3vw, 1.45rem);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--deep-brown);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .message-paragraphs p {
+      margin-bottom: 1.25rem;
+    }
+
+    .message-paragraphs p:last-child {
+      margin-bottom: 0;
+      font-style: italic;
+      color: rgba(74, 52, 54, 0.85);
+    }
+
+    .message-signature {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne-gold);
+    }
+
+    .signature-divider {
+      width: 36px;
+      height: 1px;
+      background: var(--champagne-gold);
+      opacity: 0.45;
+    }
+
+    /* Sleek Highlight Card Accent */
+    .sleek-highlight-banner {
+      background: linear-gradient(135deg, rgba(232, 180, 184, 0.4) 0%, rgba(216, 167, 177, 0.25) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sleek-highlight-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--deep-brown);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* ==========================================================================
+       "WHAT MAKES YOU SPECIAL" 3D TILT CARDS
+       ========================================================================== */
+    .special-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+      perspective: 1000px;
+    }
+
+    @media (min-width: 640px) {
+      .special-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .special-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 2.75rem 2.25rem;
+      box-shadow: 0 16px 36px rgba(74, 52, 54, 0.05), 0 2px 8px rgba(232, 180, 184, 0.1);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s ease, border-color 0.35s ease;
+      cursor: default;
+    }
+
+    .special-card:hover {
+      border-color: rgba(214, 183, 124, 0.65);
+      box-shadow: 0 24px 50px rgba(216, 167, 177, 0.22), 0 0 30px rgba(214, 183, 124, 0.15);
+    }
+
+    .special-card-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(232, 180, 184, 0.28) 0%, rgba(214, 183, 124, 0.08) 45%, transparent 75%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+
+    .special-card:hover .special-card-glow {
+      opacity: 1;
+    }
+
+    @keyframes gentleFloatIcon {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(2.5deg);
+      }
+    }
+
+    .special-icon {
+      font-size: 2.5rem;
+      display: inline-block;
+      margin-bottom: 1.35rem;
+      position: relative;
+      z-index: 2;
+      animation: gentleFloatIcon 3.6s ease-in-out infinite;
+      transform-origin: center bottom;
+      transition: transform 0.35s var(--transition-bounce);
+    }
+
+    .special-card:nth-child(1) .special-icon { animation-delay: 0s; }
+    .special-card:nth-child(2) .special-icon { animation-delay: 0.9s; }
+    .special-card:nth-child(3) .special-icon { animation-delay: 1.8s; }
+    .special-card:nth-child(4) .special-icon { animation-delay: 2.7s; }
+
+    .special-card:hover .special-icon {
+      animation-play-state: paused;
+      transform: translateY(-10px) scale(1.18) !important;
+    }
+
+    .special-card-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--deep-brown);
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .special-card-desc {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(74, 52, 54, 0.8);
+      font-weight: 300;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Mobile touch friendly animation */
+    .card-touch-active {
+      transform: scale(0.98) !important;
+      border-color: var(--champagne-gold) !important;
+      box-shadow: 0 10px 25px rgba(232, 180, 184, 0.3) !important;
+    }
+
+    /* ==========================================================================
+       PHOTO / MEMORY POLAROID GALLERY (SLEEK & SMOOTH)
+       ========================================================================== */
+    .gallery-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .gallery-filter-btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--deep-brown);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 15px rgba(74, 52, 54, 0.04);
+      transition: all 0.35s var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .gallery-filter-btn:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: var(--soft-rose);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(232, 180, 184, 0.25);
+    }
+
+    .gallery-filter-btn.active {
+      background: linear-gradient(135deg, var(--deep-brown), #382729);
+      color: var(--cream);
+      border-color: var(--champagne-gold);
+      box-shadow: 0 6px 20px rgba(74, 52, 54, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      margin-top: 3rem;
+      justify-items: center;
+      transition: opacity 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    .polaroid-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 1.15rem 1.15rem 1.6rem 1.15rem;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 36px rgba(74, 52, 54, 0.07), 0 2px 8px rgba(216, 167, 177, 0.15);
+      position: relative;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+      transition: transform 0.45s var(--transition-smooth), box-shadow 0.45s ease, border-color 0.35s ease, opacity 0.35s ease;
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    /* Elegant Washi Tape Accent */
+    .polaroid-card::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 65px;
+      height: 20px;
+      background: linear-gradient(135deg, rgba(232, 180, 184, 0.65), rgba(214, 183, 124, 0.55));
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(74, 52, 54, 0.08);
+      border-radius: 4px;
+      z-index: 5;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* Subtle shimmer shine overlay */
+    .polaroid-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      pointer-events: none;
+      transition: left 0.75s ease-in-out;
+      z-index: 6;
+    }
+
+    .polaroid-card:hover::after {
+      left: 130%;
+    }
+
+    .polaroid-card:nth-child(1) { transform: rotate(-1.5deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(1.8deg); }
+    .polaroid-card:nth-child(3) { transform: rotate(-1.2deg); }
+    .polaroid-card:nth-child(4) { transform: rotate(1.5deg); }
+
+    .polaroid-card:hover {
+      transform: translateY(-12px) rotate(0deg) scale(1.025) !important;
+      box-shadow: 0 28px 56px rgba(74, 52, 54, 0.18), 0 0 30px rgba(216, 167, 177, 0.35);
+      border-color: rgba(214, 183, 124, 0.7);
+      z-index: 10;
+    }
+
+    .polaroid-img-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 125%; /* 4:5 graceful portrait aspect */
+      overflow: hidden;
+      border-radius: 18px;
+      background: #F4ECE3;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+    }
+
+    .polaroid-img-wrapper img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--transition-smooth), filter 0.5s ease;
+      filter: brightness(0.98) contrast(1.02);
+    }
+
+    .polaroid-card:hover .polaroid-img-wrapper img {
+      transform: scale(1.06);
+      filter: brightness(1.03) contrast(1.04);
+    }
+
+    .polaroid-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(40, 30, 33, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFF8F0;
+      font-size: 0.7rem;
+      font-family: var(--font-sans);
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .polaroid-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--deep-brown);
+      font-size: 0.75rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+    }
+
+    .polaroid-card:hover .polaroid-zoom-hint {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .polaroid-body {
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .polaroid-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--deep-brown);
+      line-height: 1.25;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(74, 52, 54, 0.8);
+      line-height: 1.45;
+    }
+
+    .polaroid-footer-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(214, 183, 124, 0.35);
+    }
+
+    .cherish-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-family: var(--font-sans);
+      color: #A34E5D;
+      background: rgba(232, 180, 184, 0.2);
+      border: 1px solid rgba(232, 180, 184, 0.5);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      transition: all 0.25s var(--transition-smooth);
+      cursor: pointer;
+    }
+
+    .cherish-btn:hover, .cherish-btn.loved {
+      background: #E8B4B8;
+      color: #4A3436;
+      border-color: #D8A7B1;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(232, 180, 184, 0.4);
+    }
+
+    .cherish-btn.loved .cherish-heart {
+      transform: scale(1.3);
+      display: inline-block;
+    }
+
+    .expand-cue {
+      font-size: 0.75rem;
+      font-family: var(--font-sans);
+      color: var(--champagne-gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* Floating Heart Animation */
+    .floating-heart-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.4rem;
+      z-index: 99999;
+      animation: floatHeartUp 1.2s ease-out forwards;
+    }
+
+    @keyframes floatHeartUp {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(0.6) rotate(0deg);
+      }
+      50% {
+        opacity: 0.9;
+        transform: translate(calc(-50% + var(--dx, 0px)), -50px) scale(1.2) rotate(var(--rot, 15deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), -110px) scale(0.9) rotate(var(--rot, 30deg));
+      }
+    }
+
+    /* Enhanced Modal for Photo Gallery */
+    #gallery-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 20, 23, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--transition-smooth), visibility 0.4s var(--transition-smooth);
+    }
+
+    #gallery-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content-box {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 1.75rem;
+      border-radius: 32px;
+      max-width: 580px;
+      width: 100%;
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(216, 167, 177, 0.25);
+      position: relative;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.4s var(--transition-smooth), opacity 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      overflow: hidden;
+    }
+
+    #gallery-modal.active .modal-content-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-nav-btn {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 183, 124, 0.4);
+      color: var(--deep-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.25s var(--transition-smooth);
+    }
+
+    .modal-nav-btn:hover {
+      background: var(--dark-night);
+      color: var(--champagne-gold);
+      transform: translateY(-50%) scale(1.1);
+      border-color: var(--champagne-gold);
+    }
+
+    .modal-nav-prev { left: -24px; }
+    .modal-nav-next { right: -24px; }
+
+    @media (max-width: 640px) {
+      .modal-nav-prev { left: 10px; }
+      .modal-nav-next { right: 10px; }
+    }
+
+    .modal-img-container {
+      position: relative;
+      width: 100%;
+      max-height: 58vh;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #201719;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img-container img {
+      width: 100%;
+      height: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      border-radius: 20px;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+
+    .modal-meta-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-tag-pill {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--champagne-gold);
+      background: rgba(74, 52, 54, 0.08);
+      padding: 0.25rem 0.85rem;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .modal-counter {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: rgba(74, 52, 54, 0.6);
+      font-weight: 500;
+    }
+
+    .modal-caption-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--deep-brown);
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+    }
+
+    .modal-caption-text {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: rgba(74, 52, 54, 0.85);
+      line-height: 1.55;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 44px;
+      height: 44px;
+      background: var(--dark-night);
+      color: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      z-index: 15;
+    }
+
+    .modal-close-btn:hover {
+      transform: scale(1.1);
+      background: var(--champagne-gold);
+      color: var(--dark-night);
+    }
+
+    /* ==========================================================================
+       "LITTLE THINGS" TIMELINE
+       ========================================================================== */
+    .timeline-wrapper {
+      position: relative;
+      max-width: 760px;
+      margin: 4rem auto 0;
+      padding-left: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-wrapper {
+        padding-left: 0;
+      }
+      .timeline-wrapper::before {
+        left: 50% !important;
+        transform: translateX(-50%);
+      }
+    }
+
+    .timeline-line-bg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10px;
+      width: 2px;
+      background: rgba(216, 167, 177, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .timeline-line-bg {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .timeline-line-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--soft-rose), var(--champagne-gold));
+      transition: height 0.3s ease-out;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-node {
+      position: absolute;
+      top: 1rem;
+      left: -2.5rem;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 3px solid var(--dusty-pink);
+      box-shadow: 0 0 15px rgba(216, 167, 177, 0.5);
+      z-index: 5;
+      transition: transform 0.3s var(--transition-bounce), border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .timeline-item.active .timeline-node {
+      border-color: var(--champagne-gold);
+      background: var(--champagne-gold);
+      box-shadow: 0 0 20px rgba(214, 183, 124, 0.8);
+      transform: scale(1.25);
+    }
+
+    @media (min-width: 768px) {
+      .timeline-item {
+        width: 50%;
+      }
+      .timeline-item.left {
+        left: 0;
+        padding-right: 3rem;
+        text-align: right;
+      }
+      .timeline-item.left .timeline-node {
+        left: auto;
+        right: -11px;
+      }
+      .timeline-item.right {
+        left: 50%;
+        padding-left: 3rem;
+        text-align: left;
+      }
+      .timeline-item.right .timeline-node {
+        left: -11px;
+      }
+    }
+
+    .timeline-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 30px rgba(74, 52, 54, 0.05);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .timeline-item:hover .timeline-card {
+      transform: translateY(-4px);
+      border-color: rgba(214, 183, 124, 0.6);
+      box-shadow: 0 16px 36px rgba(216, 167, 177, 0.2);
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--deep-brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: rgba(74, 52, 54, 0.8);
+      font-weight: 300;
+    }
+
+    /* ==========================================================================
+       SECRET MESSAGE SECTION ("ONE LAST THING ✨" - DARK NIGHT ATMOSPHERE)
+       ========================================================================== */
+    #night-section {
+      background: radial-gradient(circle at 50% 30%, #3D2B30 0%, #22181B 100%);
+      color: var(--cream);
+      padding: 7.5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #stars-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .night-container {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .night-eyebrow {
+      color: var(--champagne-gold);
+      background: rgba(214, 183, 124, 0.12);
+      border-color: rgba(214, 183, 124, 0.3);
+    }
+
+    .night-title {
+      color: var(--cream);
+      text-shadow: 0 0 25px rgba(232, 180, 184, 0.3);
+    }
+
+    .night-subtitle {
+      color: rgba(255, 248, 240, 0.78);
+      margin: 0 auto 3.5rem;
+    }
+
+    /* Envelope Interactive 3D Component */
+    .envelope-box {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+    }
+
+    .envelope-card {
+      background: rgba(58, 41, 46, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(214, 183, 124, 0.35);
+      border-radius: 28px;
+      padding: 3.5rem 2.25rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 35px rgba(214, 183, 124, 0.15);
+      position: relative;
+      transition: transform 0.5s var(--transition-smooth), border-color 0.4s ease;
+    }
+
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #E8B4B8, #9A5A63);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.4);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--cream);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      animation: gentlePulse 3s infinite ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 15px rgba(232, 180, 184, 0.3); }
+      50% { transform: scale(1.06); box-shadow: 0 8px 25px rgba(0,0,0,0.5), 0 0 30px rgba(214, 183, 124, 0.5); }
+    }
+
+    .btn-open-secret {
+      background: linear-gradient(135deg, var(--champagne-gold), #BF9D58);
+      color: var(--dark-night);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      box-shadow: 0 8px 25px rgba(214, 183, 124, 0.35);
+      transition: all 0.3s var(--transition-smooth);
+    }
+
+    .btn-open-secret:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 35px rgba(214, 183, 124, 0.55);
+    }
+
+    /* Secret Parchment Message (Revealed) */
+    .secret-letter {
+      background: #FFFDF9;
+      color: var(--deep-brown);
+      border-radius: 24px;
+      padding: 3rem 2.25rem;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      margin-top: 2rem;
+      display: none;
+      text-align: center;
+      border: 1px solid rgba(214, 183, 124, 0.45);
+      position: relative;
+    }
+
+    .secret-letter.active {
+      display: block;
+      animation: unfoldLetter 0.8s var(--transition-smooth) forwards;
+    }
+
+    @keyframes unfoldLetter {
+      0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .typewriter-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3.5vw, 1.65rem);
+      line-height: 1.8;
+      font-weight: 400;
+      color: var(--deep-brown);
+      min-height: 4rem;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--dusty-pink);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       3D BIRTHDAY GIFT BOX INTERACTION
+       ========================================================================== */
+    .gift-interactive-section {
+      margin-top: 5rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gift-wrapper {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      cursor: pointer;
+      perspective: 800px;
+      margin-bottom: 2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .gift-wrapper:hover {
+      transform: scale(1.06);
+    }
+
+    .gift-box-base {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #D8A7B1 0%, #B87D89 100%);
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 25px rgba(216, 167, 177, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ribbon */
+    .gift-ribbon-vertical {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      background: linear-gradient(90deg, #D6B77C, #F3E3C3, #D6B77C);
+      box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    }
+
+    .gift-ribbon-horizontal {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 24px;
+      background: linear-gradient(180deg, #D6B77C, #F3E3C3, #D6B77C);
+      box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: -10px;
+      left: -5%;
+      width: 110%;
+      height: 35px;
+      background: linear-gradient(135deg, #E8B4B8 0%, #C98B96 100%);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 10;
+      transform-origin: top left;
+      transition: transform 0.6s var(--transition-bounce);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.2rem;
+      z-index: 15;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    }
+
+    .gift-wrapper.opened .gift-lid {
+      transform: translateY(-45px) rotate(-35deg) scale(0.9);
+      opacity: 0.8;
+    }
+
+    .gift-inner-glow {
+      position: absolute;
+      inset: 10px;
+      border-radius: 14px;
+      background: radial-gradient(circle, #FFF4D0 0%, #D6B77C 70%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      filter: blur(10px);
+    }
+
+    .gift-wrapper.opened .gift-inner-glow {
+      opacity: 1;
+      animation: radiateGlow 2s infinite alternate;
+    }
+
+    @keyframes radiateGlow {
+      0% { transform: scale(0.8); opacity: 0.7; }
+      100% { transform: scale(1.6); opacity: 1; }
+    }
+
+    .gift-message-bubble {
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.6s var(--transition-smooth);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--deep-brown);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px var(--champagne-gold);
+      border: 1px solid var(--champagne-gold);
+      pointer-events: none;
+    }
+
+    .gift-wrapper.opened + .gift-message-bubble {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gift-hint-text {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: rgba(255, 248, 240, 0.6);
+      margin-top: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       CINEMATIC FINAL SECTION & "MAKE A WISH"
+       ========================================================================== */
+    #final-section {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 7rem 1.5rem;
+      background: radial-gradient(circle at 50% 20%, #302528 0%, #1A1315 100%);
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    /* Crescent Moon Decorative Object (Interactive Easter Egg) */
+    .crescent-moon-wrapper {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 2.5rem;
+      cursor: pointer;
+      transition: transform 0.4s var(--transition-bounce);
+    }
+
+    .crescent-moon-wrapper:hover {
+      transform: scale(1.18) rotate(10deg);
+    }
+
+    .crescent-moon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      box-shadow: 12px 10px 0 0 var(--champagne-light);
+      filter: drop-shadow(0 0 20px rgba(244, 232, 209, 0.7));
+      transform: rotate(-25deg);
+    }
+
+    .final-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .final-title em {
+      font-family: var(--font-script);
+      font-size: 1.35em;
+      font-weight: 400;
+      color: var(--soft-rose);
+      display: block;
+      line-height: 0.9;
+    }
+
+    .final-subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(255, 248, 240, 0.82);
+      max-width: 620px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    .btn-wish {
+      background: linear-gradient(135deg, #E8B4B8 0%, #D6B77C 100%);
+      color: var(--dark-night);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 1.2rem 3.2rem;
+      border-radius: 50px;
+      box-shadow: 0 12px 35px rgba(232, 180, 184, 0.35), 0 0 25px rgba(214, 183, 124, 0.3);
+      transition: all 0.4s var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-wish:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 20px 45px rgba(232, 180, 184, 0.5), 0 0 35px rgba(214, 183, 124, 0.5);
+    }
+
+    /* Wish Sent Confirmation Banner */
+    .wish-confirmed-box {
+      margin-top: 2.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(214, 183, 124, 0.4);
+      border-radius: 24px;
+      padding: 1.75rem 2.25rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+      animation: fadeInUp 0.8s var(--transition-smooth) forwards;
+    }
+
+    .wish-confirmed-box.active {
+      display: block;
+    }
+
+    .wish-text-main {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--champagne-light);
+      margin-bottom: 0.35rem;
+    }
+
+    .wish-text-sub {
+      font-size: 0.9rem;
+      color: rgba(255, 248, 240, 0.78);
+    }
+
+    /* ==========================================================================
+       SLEEK FOOTER
+       ========================================================================== */
+    footer {
+      background: #181214;
+      color: rgba(255, 248, 240, 0.65);
+      padding: 3.5rem 2rem;
+      font-size: 0.88rem;
+      font-family: var(--font-sans);
+      border-top: 1px solid rgba(216, 167, 177, 0.15);
+      position: relative;
+      z-index: 20;
+    }
+
+    .footer-content-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .footer-content-wrap {
+        flex-direction: row;
+      }
+    }
+
+    .footer-line-1 {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: rgba(255, 248, 240, 0.6);
+    }
+
+    .footer-line-2 {
+      color: var(--soft-rose);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-developer {
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 248, 240, 0.85);
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 183, 124, 0.35);
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.3s var(--transition-smooth);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-developer:hover {
+      transform: translateY(-2px);
+      border-color: var(--champagne-gold);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 20px rgba(214, 183, 124, 0.25);
+    }
+
+    .footer-developer .developer-name {
+      color: var(--champagne-gold);
+      font-weight: 600;
+      font-family: var(--font-sans);
+      letter-spacing: 0.05em;
+    }
+
+    .blessing-highlight-box {
+      background: linear-gradient(135deg, rgba(214, 183, 124, 0.12), rgba(232, 180, 184, 0.15));
+      border: 1px solid rgba(214, 183, 124, 0.35);
+      border-radius: 18px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(214, 183, 124, 0.05);
+    }
+
+    .blessing-highlight-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3vw, 1.45rem);
+      font-style: italic;
+      color: var(--deep-brown);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       EASTER EGG TOAST NOTIFICATION
+       ========================================================================== */
+    #easter-egg-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(48, 37, 40, 0.95);
+      color: var(--cream);
+      border: 1px solid var(--champagne-gold);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.85rem 1.85rem;
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(214, 183, 124, 0.3);
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s var(--transition-bounce);
+      white-space: nowrap;
+    }
+
+    #easter-egg-toast.active {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       KEYFRAME ANIMATIONS & UTILITIES
+       ========================================================================== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Reveal Helper Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.85s var(--transition-smooth), transform 0.85s var(--transition-smooth);
+      will-change: opacity, transform;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-delay-4 { transition-delay: 0.6s; }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sleek Ambient Glow Orbs -->
+  <div class="ambient-glow-orb ambient-glow-orb-1"></div>
+  <div class="ambient-glow-orb ambient-glow-orb-2"></div>
+  <div class="ambient-glow-orb ambient-glow-orb-3"></div>
+
+  <!-- Sleek Top Navigation Bar -->
+  <nav class="sleek-topbar">
+    <div class="sleek-topbar-left">
+      <span class="sleek-topbar-tag">For Shifuu 🌸</span>
+    </div>
+    <div class="sleek-topbar-right">
+      <span class="sleek-est-badge">A Special Celebration</span>
+      <!-- Ambient Sound Controller -->
+      <button class="audio-control-btn" id="audio-toggle-btn" aria-label="Toggle ambient background music">
+        <div class="audio-waves" id="audio-wave-anim">
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+        </div>
+        <span class="audio-tooltip" id="audio-tooltip-text">Play Soft Music ♪</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       CUSTOM CURSOR (DESKTOP ONLY)
+       ======================================================================== -->
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+  <div class="custom-cursor-outline" id="cursor-outline"></div>
+
+  <!-- ========================================================================
+       ATMOSPHERIC CANVAS (PETALS & SPARKLES)
+       ======================================================================== -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- ========================================================================
+       CINEMATIC LOADING SCREEN
+       ======================================================================== -->
+  <div id="loading-screen">
+    <div class="loader-orb-wrapper">
+      <div class="loader-ring"></div>
+      <div class="loader-orb"></div>
+    </div>
+    <div class="loader-text">Preparing something special for Shifuu... ✨</div>
+    <div class="loader-bar-bg">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <header id="hero-section">
+    <!-- Three.js 3D Floating Crystal / Glass Heart Container -->
+    <div id="threejs-hero-container"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge" id="easter-egg-badge">
+        <span>✨</span> A LITTLE SURPRISE FOR YOU <span>✨</span>
+      </div>
+      
+      <h1 class="hero-title">
+        Happy<br />
+        <span class="birthday-word">Birthday, <span class="shifuu-name">Shifuu</span> <span class="hero-bow">🎀</span></span>
+      </h1>
+      
+      <p class="hero-subtitle">
+        Today is a little reminder that the world became a bit brighter on the day you were born. May Allah make your day truly beautiful. ✨
+      </p>
+
+      <div>
+        <button class="btn-surprise" id="btn-hero-cta">
+          <span>Open Your Surprise 🎀</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <span>Scroll Down</span>
+      <span>↓</span>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       BIRTHDAY MESSAGE SECTION (GLASSMORPHISM LUXURY)
+       ======================================================================== -->
+  <section id="birthday-message" class="section-container">
+    <div class="message-glass-card reveal">
+      <div class="card-corner-accent top-left"></div>
+      <div class="card-corner-accent bottom-right"></div>
+
+      <div class="section-eyebrow" style="margin-bottom: 0.5rem;">For Your Special Day</div>
+      <span class="message-greeting">Today is your day, <span class="shifuu-name">Shifuu</span>. 🤍</span>
+
+      <div class="message-paragraphs">
+        <div class="blessing-highlight-box">
+          <p class="blessing-highlight-text">
+            ✨ "May Allah make your day beautiful, and bless your life with endless peace, health, and joy." 🤍
+          </p>
+        </div>
+        <p>
+          May this year bring you endless happiness, beautiful memories, peaceful moments, and everything you've been wishing for.
+        </p>
+        <p>
+          Keep smiling, keep being yourself, and never forget how special you are.
+        </p>
+      </div>
+
+      <!-- Sleek Highlight Banner with celebratory chips -->
+      <div class="sleek-highlight-banner">
+        <div class="sleek-highlight-chip">🤍 Heartfelt Warmth</div>
+        <div class="sleek-highlight-chip">🌸 Beautiful Moments</div>
+        <div class="sleek-highlight-chip">🎀 Pure Joy</div>
+      </div>
+
+      <div class="message-signature">
+        <div class="signature-divider"></div>
+        <span>With Warmest Wishes 🌸</span>
+        <div class="signature-divider"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       "WHAT MAKES YOU SPECIAL" SECTION (3D TILT CARDS)
+       ======================================================================== -->
+  <section id="what-makes-you-special" class="section-container" style="text-align: center;">
+    <div class="reveal">
+      <div class="section-eyebrow">Little Reminders</div>
+      <h2 class="section-title">What Makes You <span class="script-accent">Special</span></h2>
+      <p class="section-subtitle" style="margin: 0 auto;">
+        Just a few of the countless little reasons that make you uniquely wonderful.
+      </p>
+    </div>
+
+    <div class="special-cards-grid">
+      <!-- Card 1 -->
+      <div class="special-card reveal reveal-delay-1" data-tilt>
+        <div class="special-card-glow"></div>
+        <div class="special-icon">🌷</div>
+        <h3 class="special-card-title">Your Smile</h3>
+        <p class="special-card-desc">Some smiles just make the whole day better.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="special-card reveal reveal-delay-2" data-tilt>
+        <div class="special-card-glow"></div>
+        <div class="special-icon">✨</div>
+        <h3 class="special-card-title">Your Energy</h3>
+        <p class="special-card-desc">You have your own little way of making moments memorable.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="special-card reveal reveal-delay-3" data-tilt>
+        <div class="special-card-glow"></div>
+        <div class="special-icon">🦋</div>
+        <h3 class="special-card-title">Your Kindness</h3>
+        <p class="special-card-desc">The little things you do can mean more than you realize.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="special-card reveal reveal-delay-4" data-tilt>
+        <div class="special-card-glow"></div>
+        <div class="special-icon">🌙</div>
+        <h3 class="special-card-title">Your Presence</h3>
+        <p class="special-card-desc">Somehow, ordinary moments feel a little less ordinary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       INTERACTIVE MEMORY / PHOTO GALLERY (VISUAL KEEPSAKES)
+       ======================================================================== -->
+  <section id="memory-gallery" class="section-container" style="text-align: center;">
+    <div class="reveal">
+      <div class="section-eyebrow">Visual Keepsakes</div>
+      <h2 class="section-title">A Little Gallery of <span class="script-accent">Moments</span></h2>
+      <p class="section-subtitle" style="margin: 0 auto; max-width: 620px;">
+        Cherished snapshots of misty horizons, golden twilight rays, and wildflower hills. Click any memory to enlarge.
+      </p>
+
+      <!-- Category Filter Pills -->
+      <div class="gallery-filter-bar">
+        <button class="gallery-filter-btn active" data-filter="all">All Keepsakes ✨</button>
+        <button class="gallery-filter-btn" data-filter="mountain">Misty Hills 🏔️</button>
+        <button class="gallery-filter-btn" data-filter="sunset">Golden Sunset 🌅</button>
+        <button class="gallery-filter-btn" data-filter="meadow">Wildflower Meadow 🌼</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-cards-container">
+      <!-- Photo 1: Mountain View & Floral Shawl -->
+      <div class="polaroid-card reveal reveal-delay-1" 
+           data-category="mountain"
+           data-index="0"
+           data-img="/images/shifuu_mountain_view_1787457077914.jpg" 
+           data-fallback="/src/assets/images/shifuu_mountain_view_1787457077914.jpg"
+           data-tag="Hillside Vista"
+           data-title="Misty Hills & Quiet Horizons"
+           data-caption="Draped in warmth, capturing the quiet majesty and serenity of terraced green mountains. 🏔️"
+           data-tilt>
+        <div class="polaroid-img-wrapper">
+          <span class="polaroid-badge">🏔️ Hillside Vista</span>
+          <span class="polaroid-zoom-hint" title="Click to view full photo">🔍</span>
+          <img src="/images/shifuu_mountain_view_1787457077914.jpg" 
+               onerror="this.onerror=null; this.src='/src/assets/images/shifuu_mountain_view_1787457077914.jpg';"
+               alt="Shifuu admiring the scenic mist-covered hillside path with elegant shawl" 
+               loading="lazy" 
+               referrerPolicy="no-referrer" />
+        </div>
+        <div class="polaroid-body">
+          <h3 class="polaroid-title">Misty Hills & Horizons</h3>
+          <p class="polaroid-caption">Capturing the quiet majesty and tranquility of rolling green terraces.</p>
+          <div class="polaroid-footer-action">
+            <button class="cherish-btn" data-cherish-id="1" aria-label="Cherish this memory">
+              <span class="cherish-heart">🤍</span> <span class="cherish-count">128</span> Cherished
+            </button>
+            <span class="expand-cue">Enlarge ↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo 2: Golden Sunset Rays -->
+      <div class="polaroid-card reveal reveal-delay-2" 
+           data-category="sunset"
+           data-index="1"
+           data-img="/images/shifuu_sunset_rays_1787457098702.jpg" 
+           data-fallback="/src/assets/images/shifuu_sunset_rays_1787457098702.jpg"
+           data-tag="Golden Hour"
+           data-title="Radiant Sunbeams & Golden Sky"
+           data-caption="Holding a delicate blossom aloft as golden sunbeams burst through twilight clouds in peaceful gratitude. ✨"
+           data-tilt>
+        <div class="polaroid-img-wrapper">
+          <span class="polaroid-badge">✨ Golden Hour</span>
+          <span class="polaroid-zoom-hint" title="Click to view full photo">🔍</span>
+          <img src="/images/shifuu_sunset_rays_1787457098702.jpg" 
+               onerror="this.onerror=null; this.src='/src/assets/images/shifuu_sunset_rays_1787457098702.jpg';"
+               alt="Shifuu holding a delicate blossom toward majestic golden sunset rays" 
+               loading="lazy" 
+               referrerPolicy="no-referrer" />
+        </div>
+        <div class="polaroid-body">
+          <h3 class="polaroid-title">Golden Rays & Bloom</h3>
+          <p class="polaroid-caption">Holding a sweet bloom toward the heavenly sunset rays bursting through clouds.</p>
+          <div class="polaroid-footer-action">
+            <button class="cherish-btn" data-cherish-id="2" aria-label="Cherish this memory">
+              <span class="cherish-heart">🤍</span> <span class="cherish-count">156</span> Cherished
+            </button>
+            <span class="expand-cue">Enlarge ↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo 3: Peaceful Green Meadow -->
+      <div class="polaroid-card reveal reveal-delay-3" 
+           data-category="meadow"
+           data-index="2"
+           data-img="/images/shifuu_meadow_peace_1787457113098.jpg" 
+           data-fallback="/src/assets/images/shifuu_meadow_peace_1787457113098.jpg"
+           data-tag="Serene Pasture"
+           data-title="Green Meadows & Summer Breeze"
+           data-caption="Resting peacefully in tall wheatgrass, gazing at quiet pastures and gentle open skies. 🌾"
+           data-tilt>
+        <div class="polaroid-img-wrapper">
+          <span class="polaroid-badge">🌾 Serene Pasture</span>
+          <span class="polaroid-zoom-hint" title="Click to view full photo">🔍</span>
+          <img src="/images/shifuu_meadow_peace_1787457113098.jpg" 
+               onerror="this.onerror=null; this.src='/src/assets/images/shifuu_meadow_peace_1787457113098.jpg';"
+               alt="Shifuu seated gracefully in the sunlit green pasture and tall barley grass" 
+               loading="lazy" 
+               referrerPolicy="no-referrer" />
+        </div>
+        <div class="polaroid-body">
+          <h3 class="polaroid-title">Meadows & Summer Breeze</h3>
+          <p class="polaroid-caption">Resting in lush green grass, gazing softly toward the peaceful pasture.</p>
+          <div class="polaroid-footer-action">
+            <button class="cherish-btn" data-cherish-id="3" aria-label="Cherish this memory">
+              <span class="cherish-heart">🤍</span> <span class="cherish-count">142</span> Cherished
+            </button>
+            <span class="expand-cue">Enlarge ↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo 4: Wildflower Hilltop & Daisy Crown -->
+      <div class="polaroid-card reveal reveal-delay-4" 
+           data-category="meadow"
+           data-index="3"
+           data-img="/images/shifuu_flower_crown_1787457129822.jpg" 
+           data-fallback="/src/assets/images/shifuu_flower_crown_1787457129822.jpg"
+           data-tag="Wildflower Hill"
+           data-title="Chamomile Crown & Wild Blooms"
+           data-caption="Seated beneath open blue skies, crowned with daisies and holding a bouquet of wildflowers on the hilltop. 🌼"
+           data-tilt>
+        <div class="polaroid-img-wrapper">
+          <span class="polaroid-badge">🌼 Daisy Crown</span>
+          <span class="polaroid-zoom-hint" title="Click to view full photo">🔍</span>
+          <img src="/images/shifuu_flower_crown_1787457129822.jpg" 
+               onerror="this.onerror=null; this.src='/src/assets/images/shifuu_flower_crown_1787457129822.jpg';"
+               alt="Shifuu seated on the green wildflower hilltop wearing a chamomile flower crown" 
+               loading="lazy" 
+               referrerPolicy="no-referrer" />
+        </div>
+        <div class="polaroid-body">
+          <h3 class="polaroid-title">Chamomile Crown & Skies</h3>
+          <p class="polaroid-caption">Crowned with daisies and wildflowers on a rolling hill under blue skies.</p>
+          <div class="polaroid-footer-action">
+            <button class="cherish-btn" data-cherish-id="4" aria-label="Cherish this memory">
+              <span class="cherish-heart">🤍</span> <span class="cherish-count">189</span> Cherished
+            </button>
+            <span class="expand-cue">Enlarge ↗</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Lightbox Modal -->
+  <div id="gallery-modal" role="dialog" aria-modal="true" aria-label="Photo Keepsake Enlargement View">
+    <div class="modal-content-box">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close photo view">✕</button>
+      
+      <!-- Prev & Next Navigation Buttons -->
+      <button class="modal-nav-btn modal-nav-prev" id="modal-prev" aria-label="Previous photo">‹</button>
+      <button class="modal-nav-btn modal-nav-next" id="modal-next" aria-label="Next photo">›</button>
+
+      <div class="modal-img-container">
+        <img id="modal-target-img" src="" alt="Enlarged gallery photo" referrerPolicy="no-referrer" />
+      </div>
+
+      <div class="modal-meta-header">
+        <span class="modal-tag-pill" id="modal-target-tag">Hillside Vista</span>
+        <span class="modal-counter" id="modal-target-counter">Photo 1 of 4</span>
+      </div>
+
+      <div class="modal-caption-title" id="modal-target-title">Misty Hills & Horizons</div>
+      <div class="modal-caption-text" id="modal-target-caption"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       "LITTLE THINGS" INTERACTIVE TIMELINE
+       ======================================================================== -->
+  <section id="timeline-section" class="section-container">
+    <div style="text-align: center;" class="reveal">
+      <div class="section-eyebrow">A Gentle Flow</div>
+      <h2 class="section-title">The Little <span class="script-accent">Things</span></h2>
+      <p class="section-subtitle" style="margin: 0 auto;">
+        Because every grand story is woven from the quietest, softest threads.
+      </p>
+    </div>
+
+    <div class="timeline-wrapper">
+      <div class="timeline-line-bg">
+        <div class="timeline-line-fill" id="timeline-progress-bar"></div>
+      </div>
+
+      <!-- Timeline Item 1 -->
+      <div class="timeline-item left reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <h3 class="timeline-title">One little moment...</h3>
+          <p class="timeline-desc">The unplanned laughs, the quiet comfortable pauses, and the simplest memories.</p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 2 -->
+      <div class="timeline-item right reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <h3 class="timeline-title">One little memory...</h3>
+          <p class="timeline-desc">Each chapter adding gentle warmth and light to the tapestry of time.</p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 3 -->
+      <div class="timeline-item left reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <h3 class="timeline-title">One little smile...</h3>
+          <p class="timeline-desc">Lighting up whatever room, conversation, or corner you step into.</p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 4 -->
+      <div class="timeline-item right reveal">
+        <div class="timeline-node"></div>
+        <div class="timeline-card">
+          <h3 class="timeline-title">One beautiful year ahead...</h3>
+          <p class="timeline-desc">Filled with new horizons, peaceful mornings, and quiet triumphs waiting for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECRET MESSAGE SECTION (NIGHT ATMOSPHERE + 3D GIFT)
+       ======================================================================== -->
+  <section id="night-section">
+    <canvas id="stars-canvas"></canvas>
+
+    <div class="night-container">
+      <div class="reveal">
+        <div class="section-eyebrow night-eyebrow">Under The Starlight</div>
+        <h2 class="section-title night-title">One Last <span class="script-accent" style="color: var(--soft-rose);">Thing ✨</span></h2>
+        <p class="section-subtitle night-subtitle">
+          A sealed note penned under quiet skies, kept safe just for today.
+        </p>
+      </div>
+
+      <!-- Envelope Container -->
+      <div class="envelope-box reveal">
+        <div class="envelope-card" id="envelope-wrapper">
+          <div class="wax-seal">🎀</div>
+          <p style="font-family: var(--font-display); font-size: 1.25rem; font-style: italic; color: var(--champagne-light); margin-bottom: 1.5rem;">
+            Sealed for your special day
+          </p>
+          <button class="btn-open-secret" id="btn-open-envelope">
+            Open One Last Message ✨
+          </button>
+        </div>
+
+        <!-- Secret Unfolded Note -->
+        <div class="secret-letter" id="secret-letter-card">
+          <div style="color: var(--dusty-pink); font-size: 1.4rem; margin-bottom: 0.75rem;">💌</div>
+          <div class="typewriter-text" id="typewriter-output"></div>
+          <div style="margin-top: 1.5rem; font-family: var(--font-sans); font-size: 0.85rem; color: var(--dusty-pink); letter-spacing: 0.1em; text-transform: uppercase;">
+            🤍 With heartfelt warmth
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Birthday Gift Box -->
+      <div class="gift-interactive-section reveal">
+        <div class="gift-wrapper" id="gift-interactive-box" title="Click to open the gift box! Double-click for extra surprise!">
+          <div class="gift-lid">
+            <div class="gift-bow">🎀</div>
+          </div>
+          <div class="gift-box-base">
+            <div class="gift-inner-glow"></div>
+            <div class="gift-ribbon-vertical"></div>
+            <div class="gift-ribbon-horizontal"></div>
+          </div>
+        </div>
+
+        <div class="gift-message-bubble" id="gift-bubble-msg">
+          Your year starts here ✨
+        </div>
+        <div class="gift-hint-text">
+          Tap the gift to open your year
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CINEMATIC FINAL SECTION ("MAKE A WISH")
+       ======================================================================== -->
+  <section id="final-section">
+    <div style="position: relative; z-index: 10; max-width: 800px;">
+      <!-- Interactive Crescent Moon (Easter Egg) -->
+      <div class="crescent-moon-wrapper" id="moon-easter-egg" title="Click the moon for a secret whisper ✨">
+        <div class="crescent-moon"></div>
+      </div>
+
+      <h2 class="final-title reveal">
+        Here's to another<br />
+        <em>beautiful chapter, <span class="shifuu-name-final">Shifuu</span>.</em>
+      </h2>
+
+      <p class="final-subtitle reveal">
+        I hope this year takes you to places you've never been, gives you memories you'll never forget, and gives you countless reasons to smile.
+      </p>
+
+      <div class="reveal">
+        <button class="btn-wish" id="btn-make-wish">
+          <span>Make a Wish ✨</span>
+        </button>
+
+        <div class="wish-confirmed-box" id="wish-feedback-card">
+          <div class="wish-text-main">Happy Birthday, Shifuu. Keep smiling. 🌷</div>
+          <div class="wish-text-sub">May Allah make your day beautiful. Your wish has been carried softly into the stars with endless warmth. ✨</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLEEK FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="footer-content-wrap">
+      <div class="footer-line-1">Made with a little bit of ✨ and lots of good wishes</div>
+      <div class="footer-line-2">Have the happiest birthday. 🎀</div>
+      <div class="footer-developer">Developed by <span class="developer-name">Navee</span> 🤍</div>
+    </div>
+  </footer>
+
+  <!-- Easter Egg Toast Alert -->
+  <div id="easter-egg-toast"></div>
+
+  <!-- ========================================================================
+       PRODUCTION VANILLA JAVASCRIPT LOGIC
+       ======================================================================== -->
+  <script>
+    /**
+     * BIRTHDAY SURPRISE INTERACTIVE ENGINE
+     * Clean, modular, production-quality Vanilla JS
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ------------------------------------------------------------------------
+         1. LOADING SCREEN DISMISSAL
+         ------------------------------------------------------------------------ */
+      const loadingScreen = document.getElementById('loading-screen');
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+        }, 1200);
+      });
+      // Fallback timeout in case window load fires instantly
+      setTimeout(() => {
+        if (!loadingScreen.classList.contains('hidden')) {
+          loadingScreen.classList.add('hidden');
+        }
+      }, 2500);
+
+      /* ------------------------------------------------------------------------
+         2. CUSTOM MOUSE CURSOR (Desktop Only)
+         ------------------------------------------------------------------------ */
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorOutline = document.getElementById('cursor-outline');
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let outlineX = mouseX;
+        let outlineY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.opacity = '1';
+          cursorOutline.style.opacity = '1';
+          cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        });
+
+        // Smooth outline trailing loop
+        const animateCursor = () => {
+          outlineX += (mouseX - outlineX) * 0.15;
+          outlineY += (mouseY - outlineY) * 0.15;
+          cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
+          requestAnimationFrame(animateCursor);
+        };
+        animateCursor();
+
+        // Magnetic hover effects
+        const interactiveElements = document.querySelectorAll('button, a, .polaroid-card, .special-card, .gift-wrapper, .crescent-moon-wrapper');
+        interactiveElements.forEach(el => {
+          el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+          el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         3. ATMOSPHERIC PARTICLE & PETAL CANVAS
+         ------------------------------------------------------------------------ */
+      const petalsCanvas = document.getElementById('petals-canvas');
+      const ctx = petalsCanvas.getContext('2d');
+      let width = petalsCanvas.width = window.innerWidth;
+      let height = petalsCanvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = petalsCanvas.width = window.innerWidth;
+        height = petalsCanvas.height = window.innerHeight;
+      });
+
+      // Mobile check to reduce particle count
+      const isMobile = window.innerWidth < 768;
+      const particleCount = isMobile ? 22 : 45;
+
+      const particles = [];
+      const colors = [
+        'rgba(232, 180, 184, 0.45)', // Soft Rose
+        'rgba(216, 167, 177, 0.4)',  // Dusty Pink
+        'rgba(214, 183, 124, 0.35)', // Champagne Gold
+        'rgba(255, 248, 240, 0.6)'   // Warm Cream Dot
+      ];
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 5 + 2.5,
+          speedY: Math.random() * 0.7 + 0.3,
+          speedX: Math.sin(Math.random() * Math.PI) * 0.5 - 0.25,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 1.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isPetal: Math.random() > 0.4
+        });
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotation += p.rotSpeed;
+
+          if (p.y > height + 20) {
+            p.y = -10;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 20) p.x = -10;
+          if (p.x < -20) p.x = width + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+
+          if (p.isPetal) {
+            // Draw delicate petal shape
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 1.6, p.size * 0.8, Math.PI / 4, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Draw soft sparkling glow dot
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        });
+
+        requestAnimationFrame(drawParticles);
+      }
+      drawParticles();
+
+      /* ------------------------------------------------------------------------
+         4. THREE.JS 3D HERO CENTERPIECE (CRYSTAL GEM HEART / PRISM)
+         ------------------------------------------------------------------------ */
+      const hero3DContainer = document.getElementById('threejs-hero-container');
+      if (typeof THREE !== 'undefined' && hero3DContainer) {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 6.5;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        hero3DContainer.appendChild(renderer.domElement);
+
+        // Ambient & Directional Warm Champagne Lights
+        const ambientLight = new THREE.AmbientLight(0xFFF0E5, 1.2);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0xE8B4B8, 2.5, 50);
+        pointLight1.position.set(4, 4, 4);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0xD6B77C, 2.0, 50);
+        pointLight2.position.set(-4, -3, 3);
+        scene.add(pointLight2);
+
+        // Group to hold 3D crystal prism + floating orbiting sparkles
+        const crystalGroup = new THREE.Group();
+        scene.add(crystalGroup);
+
+        // Create faceted luxury crystal gem geometry
+        const gemGeometry = new THREE.IcosahedronGeometry(1.6, 1);
+        const gemMaterial = new THREE.MeshPhysicalMaterial({
+          color: 0xFDF4EE,
+          emissive: 0x4A252D,
+          roughness: 0.12,
+          metalness: 0.05,
+          transmission: 0.85,
+          thickness: 1.5,
+          transparent: true,
+          opacity: 0.72,
+          reflectivity: 0.9,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1
+        });
+        const crystalMesh = new THREE.Mesh(gemGeometry, gemMaterial);
+        crystalGroup.add(crystalMesh);
+
+        // Orbiting small crystal rings
+        const ringGeo = new THREE.TorusGeometry(2.5, 0.02, 16, 100);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xD6B77C, transparent: true, opacity: 0.35 });
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = Math.PI / 3;
+        crystalGroup.add(ringMesh);
+
+        // Mouse Parallax reaction
+        let targetRotX = 0;
+        let targetRotY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          const normX = (e.clientX / window.innerWidth) - 0.5;
+          const normY = (e.clientY / window.innerHeight) - 0.5;
+          targetRotY = normX * 0.8;
+          targetRotX = normY * 0.6;
+        });
+
+        // Resize handler for Three.js
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // 3D Render Loop
+        const animate3D = () => {
+          requestAnimationFrame(animate3D);
+
+          crystalMesh.rotation.y += 0.005;
+          crystalMesh.rotation.x += 0.002;
+          ringMesh.rotation.z += 0.003;
+
+          crystalGroup.rotation.y += (targetRotY - crystalGroup.rotation.y) * 0.05;
+          crystalGroup.rotation.x += (targetRotX - crystalGroup.rotation.x) * 0.05;
+
+          // Parallax float based on scroll
+          crystalGroup.position.y = -window.scrollY * 0.0015;
+
+          renderer.render(scene, camera);
+        };
+        animate3D();
+      }
+
+      /* ------------------------------------------------------------------------
+         5. TWINKLING STARS CANVAS (Night Section)
+         ------------------------------------------------------------------------ */
+      const starsCanvas = document.getElementById('stars-canvas');
+      const sCtx = starsCanvas.getContext('2d');
+      let sWidth = starsCanvas.width = starsCanvas.offsetWidth;
+      let sHeight = starsCanvas.height = starsCanvas.offsetHeight;
+
+      window.addEventListener('resize', () => {
+        sWidth = starsCanvas.width = starsCanvas.offsetWidth;
+        sHeight = starsCanvas.height = starsCanvas.offsetHeight;
+      });
+
+      const stars = [];
+      const starCount = isMobile ? 35 : 75;
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * sWidth,
+          y: Math.random() * sHeight,
+          radius: Math.random() * 1.5 + 0.5,
+          alpha: Math.random(),
+          speed: Math.random() * 0.02 + 0.005
+        });
+      }
+
+      function drawStars() {
+        sCtx.clearRect(0, 0, sWidth, sHeight);
+        stars.forEach(s => {
+          s.alpha += s.speed;
+          const currentAlpha = Math.abs(Math.sin(s.alpha));
+          sCtx.fillStyle = `rgba(255, 248, 240, ${currentAlpha * 0.8})`;
+          sCtx.beginPath();
+          sCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          sCtx.fill();
+        });
+        requestAnimationFrame(drawStars);
+      }
+      drawStars();
+
+      /* ------------------------------------------------------------------------
+         6. AMBIENT WEB AUDIO SYNTHESIZER (Soft Chimes / Lofi Bell Pad)
+         ------------------------------------------------------------------------ */
+      let audioCtx = null;
+      let isPlayingAudio = false;
+      let audioTimer = null;
+      const audioBtn = document.getElementById('audio-toggle-btn');
+      const tooltipText = document.getElementById('audio-tooltip-text');
+
+      function initAudioSynth() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+
+        // Pentatonic warm lofi chords (Frequencies in Hz)
+        const chordNotes = [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7 (C4, E4, G4, B4)
+          [220.00, 261.63, 329.63, 392.00], // Am7 (A3, C4, E4, G4)
+          [174.61, 261.63, 329.63, 392.00], // Fmaj7 (F3, C4, E4, G4)
+          [196.00, 293.66, 392.00, 440.00]  // Gsus (G3, D4, G4, A4)
+        ];
+
+        let chordIndex = 0;
+
+        function playChord() {
+          if (!isPlayingAudio || !audioCtx) return;
+          const chord = chordNotes[chordIndex];
+          chordIndex = (chordIndex + 1) % chordNotes.length;
+
+          chord.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            // Soft sine & triangle blend for warm bell chime
+            osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.08);
+
+            // Envelope
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 0.5 + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 4.5);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(audioCtx.currentTime + i * 0.08);
+            osc.stop(audioCtx.currentTime + 5.0);
+          });
+
+          audioTimer = setTimeout(playChord, 3800);
+        }
+
+        playChord();
+      }
+
+      audioBtn.addEventListener('click', () => {
+        if (!isPlayingAudio) {
+          if (!audioCtx) {
+            initAudioSynth();
+          } else if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          isPlayingAudio = true;
+          audioBtn.classList.add('audio-playing');
+          tooltipText.textContent = 'Mute Music ♪';
+        } else {
+          isPlayingAudio = false;
+          audioBtn.classList.remove('audio-playing');
+          tooltipText.textContent = 'Play Soft Music ♪';
+          if (audioTimer) clearTimeout(audioTimer);
+          if (audioCtx) audioCtx.suspend();
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         7. HERO CTA CLICK & RIPPLE EFFECT
+         ------------------------------------------------------------------------ */
+      const heroBtn = document.getElementById('btn-hero-cta');
+      heroBtn.addEventListener('click', (e) => {
+        // Create ripple element
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple-effect');
+        const rect = heroBtn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        heroBtn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 700);
+
+        // Confetti burst
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 50,
+            spread: 60,
+            origin: { y: 0.65 },
+            colors: ['#E8B4B8', '#D8A7B1', '#D6B77C', '#FFF8F0']
+          });
+        }
+
+        // Smooth scroll to message section
+        document.getElementById('birthday-message').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ------------------------------------------------------------------------
+         8. SCROLL REVEAL (Intersection Observer)
+         ------------------------------------------------------------------------ */
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      /* ------------------------------------------------------------------------
+         9. TIMELINE SCROLL FILL ANIMATION
+         ------------------------------------------------------------------------ */
+      const timelineSection = document.getElementById('timeline-section');
+      const timelineProgressBar = document.getElementById('timeline-progress-bar');
+      const timelineItems = document.querySelectorAll('.timeline-item');
+
+      window.addEventListener('scroll', () => {
+        if (!timelineSection || !timelineProgressBar) return;
+        const rect = timelineSection.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        if (rect.top < windowHeight && rect.bottom > 0) {
+          const totalDist = rect.height;
+          const scrolled = windowHeight - rect.top - 150;
+          const pct = Math.min(Math.max((scrolled / totalDist) * 100, 0), 100);
+          timelineProgressBar.style.height = `${pct}%`;
+
+          // Activate nodes based on scroll distance
+          timelineItems.forEach(item => {
+            const itemRect = item.getBoundingClientRect();
+            if (itemRect.top < windowHeight * 0.75) {
+              item.classList.add('active');
+            } else {
+              item.classList.remove('active');
+            }
+          });
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         10. 3D TILT EFFECT ON CARDS
+         ------------------------------------------------------------------------ */
+      const isTouchUser = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.innerWidth < 768;
+      const tiltCards = document.querySelectorAll('[data-tilt]');
+
+      if (!isTouchUser) {
+        tiltCards.forEach(card => {
+          let reqId = null;
+
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -10;
+            const rotateY = ((x - centerX) / centerX) * 10;
+
+            if (reqId) cancelAnimationFrame(reqId);
+            reqId = requestAnimationFrame(() => {
+              card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`;
+              card.style.setProperty('--mouse-x', `${x}px`);
+              card.style.setProperty('--mouse-y', `${y}px`);
+            });
+          });
+
+          card.addEventListener('mouseenter', () => {
+            card.style.transition = 'transform 0.12s ease-out, box-shadow 0.3s ease, border-color 0.3s ease';
+          });
+
+          card.addEventListener('mouseleave', () => {
+            if (reqId) cancelAnimationFrame(reqId);
+            card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.35s ease';
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          });
+        });
+      } else {
+        // Mobile touch response without 3D tilt overhead
+        tiltCards.forEach(card => {
+          card.addEventListener('touchstart', () => {
+            card.classList.add('card-touch-active');
+          }, { passive: true });
+          card.addEventListener('touchend', () => {
+            setTimeout(() => card.classList.remove('card-touch-active'), 250);
+          }, { passive: true });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         11. PHOTO GALLERY MODAL & INTERACTION SUITE
+         ------------------------------------------------------------------------ */
+      const galleryModal = document.getElementById('gallery-modal');
+      const modalImg = document.getElementById('modal-target-img');
+      const modalTag = document.getElementById('modal-target-tag');
+      const modalTitle = document.getElementById('modal-target-title');
+      const modalCaption = document.getElementById('modal-target-caption');
+      const modalCounter = document.getElementById('modal-target-counter');
+      const modalClose = document.getElementById('modal-close');
+      const modalPrev = document.getElementById('modal-prev');
+      const modalNext = document.getElementById('modal-next');
+      const polaroids = Array.from(document.querySelectorAll('.polaroid-card'));
+      const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+      
+      let currentGalleryIndex = 0;
+      let activePolaroidsList = [...polaroids];
+
+      function openModalAt(index) {
+        if (!activePolaroidsList.length) return;
+        currentGalleryIndex = (index + activePolaroidsList.length) % activePolaroidsList.length;
+        const currentCard = activePolaroidsList[currentGalleryIndex];
+        
+        const imgSrc = currentCard.getAttribute('data-img');
+        const fallbackSrc = currentCard.getAttribute('data-fallback');
+        const tag = currentCard.getAttribute('data-tag') || 'Visual Keepsake';
+        const title = currentCard.getAttribute('data-title') || '';
+        const caption = currentCard.getAttribute('data-caption') || '';
+
+        // Smooth image swap transition
+        modalImg.style.opacity = '0';
+        modalImg.style.transform = 'scale(0.96)';
+        
+        setTimeout(() => {
+          modalImg.src = imgSrc;
+          modalImg.onerror = () => {
+            if (fallbackSrc && modalImg.src !== fallbackSrc) {
+              modalImg.src = fallbackSrc;
+            }
+          };
+          modalTag.textContent = tag;
+          modalTitle.textContent = title;
+          modalCaption.textContent = caption;
+          modalCounter.textContent = `Photo ${currentGalleryIndex + 1} of ${activePolaroidsList.length}`;
+          
+          modalImg.style.opacity = '1';
+          modalImg.style.transform = 'scale(1)';
+        }, 150);
+
+        galleryModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      polaroids.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          // If clicked the cherish button, don't open modal
+          if (e.target.closest('.cherish-btn')) return;
+          const currentIdx = activePolaroidsList.indexOf(card);
+          openModalAt(currentIdx >= 0 ? currentIdx : 0);
+        });
+      });
+
+      function closeModal() {
+        galleryModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalPrev) modalPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModalAt(currentGalleryIndex - 1);
+      });
+      if (modalNext) modalNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModalAt(currentGalleryIndex + 1);
+      });
+
+      galleryModal.addEventListener('click', (e) => {
+        if (e.target === galleryModal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!galleryModal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') openModalAt(currentGalleryIndex - 1);
+        if (e.key === 'ArrowRight') openModalAt(currentGalleryIndex + 1);
+      });
+
+      // Filter Pill Buttons
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+
+          activePolaroidsList = [];
+          polaroids.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.style.display = 'flex';
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.95)';
+              setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = '';
+              }, 60);
+              activePolaroidsList.push(card);
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.9)';
+              setTimeout(() => {
+                card.style.display = 'none';
+              }, 250);
+            }
+          });
+        });
+      });
+
+      // Cherish Heart Action on Cards
+      const cherishBtns = document.querySelectorAll('.cherish-btn');
+      cherishBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const countEl = btn.querySelector('.cherish-count');
+          const heartEl = btn.querySelector('.cherish-heart');
+          
+          let count = parseInt(countEl.textContent, 10) || 0;
+          if (!btn.classList.contains('loved')) {
+            btn.classList.add('loved');
+            countEl.textContent = count + 1;
+            heartEl.textContent = '💖';
+          } else {
+            countEl.textContent = count + 1;
+          }
+
+          // Create floating heart particles
+          const rect = btn.getBoundingClientRect();
+          for (let i = 0; i < 4; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart-particle');
+            heart.textContent = ['🤍', '💖', '✨', '🌸'][i % 4];
+            heart.style.left = `${rect.left + rect.width / 2}px`;
+            heart.style.top = `${rect.top}px`;
+            heart.style.setProperty('--dx', `${(Math.random() - 0.5) * 80}px`);
+            heart.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1200);
+          }
+
+          // Play subtle tone if audioCtx exists
+          if (audioCtx && audioCtx.state === 'running') {
+            try {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+              osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.2); // A5
+              gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start();
+              osc.stop(audioCtx.currentTime + 0.35);
+            } catch(err){}
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         12. SECRET MESSAGE SECTION (Envelope Opening & Typewriter)
+         ------------------------------------------------------------------------ */
+      const btnOpenEnvelope = document.getElementById('btn-open-envelope');
+      const secretLetterCard = document.getElementById('secret-letter-card');
+      const typewriterOutput = document.getElementById('typewriter-output');
+      let typewriterDone = false;
+
+      const secretMessageLines = [
+        "Some people are simply a little more special than they realize.",
+        "",
+        "May Allah make your day and every tomorrow beautiful. 🤍",
+        "",
+        "Happy Birthday, Shifuu. Keep smiling. 🌷"
+      ];
+
+      btnOpenEnvelope.addEventListener('click', () => {
+        btnOpenEnvelope.style.display = 'none';
+        secretLetterCard.classList.add('active');
+
+        // Confetti burst on note opening
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 60,
+            spread: 70,
+            origin: { y: 0.7 },
+            colors: ['#D6B77C', '#F3E3C3', '#E8B4B8']
+          });
+        }
+
+        if (!typewriterDone) {
+          typewriterDone = true;
+          let lineIdx = 0;
+          let charIdx = 0;
+          typewriterOutput.innerHTML = '<span class="typewriter-cursor"></span>';
+
+          function typeChar() {
+            if (lineIdx < secretMessageLines.length) {
+              const currentLine = secretMessageLines[lineIdx];
+              if (charIdx < currentLine.length) {
+                const char = currentLine.charAt(charIdx);
+                const cursor = typewriterOutput.querySelector('.typewriter-cursor');
+                const textNode = document.createTextNode(char);
+                typewriterOutput.insertBefore(textNode, cursor);
+                charIdx++;
+                setTimeout(typeChar, 38);
+              } else {
+                lineIdx++;
+                charIdx = 0;
+                if (lineIdx < secretMessageLines.length) {
+                  const cursor = typewriterOutput.querySelector('.typewriter-cursor');
+                  const br = document.createElement('br');
+                  typewriterOutput.insertBefore(br, cursor);
+                  setTimeout(typeChar, 300);
+                }
+              }
+            }
+          }
+          setTimeout(typeChar, 400);
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         13. 3D INTERACTIVE BIRTHDAY GIFT
+         ------------------------------------------------------------------------ */
+      const giftBox = document.getElementById('gift-interactive-box');
+      giftBox.addEventListener('click', () => {
+        giftBox.classList.toggle('opened');
+
+        if (giftBox.classList.contains('opened') && typeof confetti === 'function') {
+          confetti({
+            particleCount: 80,
+            spread: 90,
+            origin: { y: 0.6 },
+            colors: ['#E8B4B8', '#D8A7B1', '#D6B77C', '#FFFDF9']
+          });
+        }
+      });
+
+      // Double-click Easter Egg on gift
+      giftBox.addEventListener('dblclick', () => {
+        showToast("✨ Extra Sparkles Unlocked! ✨");
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 150,
+            spread: 120,
+            origin: { y: 0.5 },
+            colors: ['#D6B77C', '#E8B4B8', '#FFFFFF']
+          });
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         14. FINAL SECTION: "MAKE A WISH"
+         ------------------------------------------------------------------------ */
+      const btnMakeWish = document.getElementById('btn-make-wish');
+      const wishFeedbackCard = document.getElementById('wish-feedback-card');
+
+      btnMakeWish.addEventListener('click', () => {
+        btnMakeWish.style.display = 'none';
+        wishFeedbackCard.classList.add('active');
+
+        // Cinematic shooting star & celebratory showers
+        if (typeof confetti === 'function') {
+          // Left fountain
+          confetti({
+            particleCount: 70,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0, y: 0.7 },
+            colors: ['#D6B77C', '#E8B4B8', '#FFF8F0']
+          });
+          // Right fountain
+          confetti({
+            particleCount: 70,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1, y: 0.7 },
+            colors: ['#D6B77C', '#E8B4B8', '#FFF8F0']
+          });
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         15. EASTER EGGS
+         ------------------------------------------------------------------------ */
+      const toast = document.getElementById('easter-egg-toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('active');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('active');
+        }, 3200);
+      }
+
+      // 1. Crescent Moon Easter Egg
+      const moonEgg = document.getElementById('moon-easter-egg');
+      moonEgg.addEventListener('click', () => {
+        showToast("🌙 To the moon and all the stars beyond ✨");
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 30, spread: 45, origin: { y: 0.8 } });
+        }
+      });
+
+      // 2. Hero Badge Sparkle Easter Egg
+      const badgeEgg = document.getElementById('easter-egg-badge');
+      badgeEgg.addEventListener('click', () => {
+        showToast("🌸 May all your sweetest wishes bloom today!");
+      });
+
+    });
+  </script>
+</body>
+</html>

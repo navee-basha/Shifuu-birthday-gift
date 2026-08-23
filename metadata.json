@@ -1,0 +1,8 @@
+{
+  "name": "Remix Birthday Surprise",
+  "description": "A premium, elegant, and interactive birthday surprise website made for Shifuu with 3D elements, ambient particles, memory gallery, and secret messages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
